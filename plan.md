@@ -100,7 +100,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [x] Capture screenshots of running app (all 4 roles) and update `README.md`
 - [x] Verify `README.md` includes exact 10-minute setup, DB restore command, 4 demo logins, features & limitations
 - [x] Record 3–6 minute voice-over screen recording covering all 6 required walkthrough steps
-- [ ] Push public GitHub repo (`medicare-ashutosh`) and verify clean clone + incognito video access
+- [x] Push public GitHub repo (`medicare-ashutosh`) and verify clean clone + incognito video access
 - [ ] Send submission email with repo link, DB dump, video link, 4 demo credentials, and tech choices
 
 ---
@@ -110,4 +110,4 @@ Check off (`- [x]`) each item only after implementation and verification against
 - `backend/npm run verify:memory`: passed the checked-in SQL snapshot restore, repeatable seed counts, and Stage 1–5 API checks, including auth/RBAC, scheduling, ownership, prescriptions, stock/expiry, labs, admin, pagination/search, doctor deactivation, and API response to a direct database update.
 - `frontend/npm run build`: passed production build. Live browser checks passed for all four roles; screenshots are in `docs/screenshots/` and the 3:45 voice-over walkthrough is `docs/medicare-demo.mp4`.
 - `database/medicare_dump.sql` is a portable snapshot combining canonical schema and seed SQL, restored in embedded PostgreSQL. A native `pg_dump --schema=public --no-owner --no-acl` export and clean PostgreSQL CLI restore remain unverified because `pg_dump`/`psql` are unavailable.
-- Public GitHub push and submission email remain open pending push verification and the recipient email address.
+- Public push verified at `575be53`: anonymous shallow clone succeeded, the clone contains the SQL snapshot and MP4 without `.env`, and GitHub returned HTTP 200 for the public MP4 URL. Submission email remains pending a recipient address and a connected mail account.
