@@ -1,0 +1,43 @@
+{
+  "info": {
+    "name": "MediCare API",
+    "description": "Core auth, doctor, appointment, prescription, pharmacy, lab, and dashboard requests. Set apiUrl and token collection variables.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "apiUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "doctorId", "value": "1" },
+    { "key": "appointmentId", "value": "1" },
+    { "key": "medicineId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        { "name": "Register patient", "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"name\": \"New Patient\",\n  \"email\": \"new.patient@example.com\",\n  \"password\": \"change-this-password\",\n  \"phone\": \"9123456789\"\n}" }, "url": "{{apiUrl}}/auth/register" } },
+        { "name": "Login", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('token', pm.response.json().token);"] } }], "request": { "method": "POST", "header": [{ "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"email\": \"priya@medicare.in\",\n  \"password\": \"patient123\",\n  \"role\": \"PATIENT\"\n}" }, "url": "{{apiUrl}}/auth/login" } },
+        { "name": "Current user", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/auth/me" } }
+      ]
+    },
+    {
+      "name": "Doctors and appointments",
+      "item": [
+        { "name": "Search doctors", "request": { "method": "GET", "url": "{{apiUrl}}/doctors?q=cardiology&page=1&limit=12" } },
+        { "name": "Live slots", "request": { "method": "GET", "url": "{{apiUrl}}/doctors/{{doctorId}}/slots?date=2030-01-02" } },
+        { "name": "Book appointment", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"doctor_id\": {{doctorId}},\n  \"appointment_date\": \"2030-01-02\",\n  \"slot_time\": \"10:00\",\n  \"reason\": \"Consultation\"\n}" }, "url": "{{apiUrl}}/appointments" } },
+        { "name": "My appointments", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/appointments/my?page=1&limit=12" } }
+      ]
+    },
+    {
+      "name": "Prescriptions, pharmacy, and labs",
+      "item": [
+        { "name": "My prescriptions", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/prescriptions/my?page=1&limit=12" } },
+        { "name": "Medicine catalog", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/pharmacy/medicines?q=paracetamol&page=1&limit=24" } },
+        { "name": "Place medicine order", "request": { "method": "POST", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }], "body": { "mode": "raw", "raw": "{\n  \"items\": [{ \"medicine_id\": {{medicineId}}, \"qty\": 1 }]\n}" }, "url": "{{apiUrl}}/pharmacy/orders" } },
+        { "name": "Lab test catalog", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/labs/tests?page=1&limit=24" } },
+        { "name": "Patient dashboard", "request": { "method": "GET", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }], "url": "{{apiUrl}}/dashboard/patient" } }
+      ]
+    }
+  ]
+}
