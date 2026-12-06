@@ -86,6 +86,13 @@ async function main() {
     return result.data.token;
   }
 
+  async function assertPaginatedList(route, token) {
+    const result = await request(`${route}${route.includes('?') ? '&' : '?'}page=1&limit=1`, { token });
+    assert.equal(result.response.status, 200, `paginated list ${route}`);
+    assert.equal(result.data.pagination.limit, 1, `limit applied for ${route}`);
+    assert.ok(result.data.data.length <= 1, `page size respected for ${route}`);
+  }
+
   try {
     const patientToken = await login('priya@medicare.in', 'patient123', 'PATIENT');
     const doctorToken = await login('dr.rao@medicare.in', 'doctor123', 'DOCTOR');
@@ -96,6 +103,13 @@ async function main() {
     assert.equal((await request('/auth/me')).response.status, 401);
     assert.equal((await request('/admin/overview', { token: patientToken })).response.status, 403);
     assert.equal((await request('/pharmacy/medicines', { token: doctorToken })).response.status, 200, 'medicine catalog is readable for clinical prescribing');
+
+    for (const [route, token] of [
+      ['/doctors', undefined], ['/appointments/my', patientToken], ['/appointments/doctor/queue', doctorToken],
+      ['/prescriptions/my', patientToken], ['/pharmacy/medicines', patientToken], ['/pharmacy/orders', patientToken],
+      ['/labs/tests', patientToken], ['/labs/bookings', patientToken], ['/admin/doctors', adminToken],
+      ['/admin/patients', adminToken], ['/admin/appointments', adminToken], ['/admin/prescriptions', adminToken],
+    ]) await assertPaginatedList(route, token);
 
     const doctors = await request('/doctors?q=cArDiO&page=1&limit=1');
     assert.equal(doctors.response.status, 200);
@@ -215,6 +229,9 @@ async function main() {
       body: { items: [{ medicine_id: medicine.data.data[0].id, qty: 2 }] },
     });
     assert.equal(order.response.status, 201);
+    const otherOrders = await request('/pharmacy/orders', { token: otherPatientToken });
+    assert.equal(otherOrders.response.status, 200);
+    assert.ok(!otherOrders.data.data.some((row) => row.id === order.data.order.id), 'patients cannot read another patient’s medicine orders');
     const expired = await request('/pharmacy/medicines?q=Expired%20Sample', { token: patientToken });
     const expiredOrder = await request('/pharmacy/orders', {
       method: 'POST', token: patientToken,
@@ -270,6 +287,7 @@ async function main() {
     const report = await request(`/labs/bookings/${booking.data.booking.id}/report`, { token: patientToken });
     assert.equal(report.response.status, 200);
     assert.match(String(report.data), /MediCare Lab Report/);
+    assert.equal((await request(`/labs/bookings/${booking.data.booking.id}/report`, { token: otherPatientToken })).response.status, 404, 'patients cannot download another patient’s lab report');
 
     for (const route of ['/admin/overview', '/admin/doctors', '/admin/patients', '/admin/appointments', '/admin/prescriptions', '/admin/export']) {
       assert.equal((await request(route, { token: adminToken })).response.status, 200, route);
