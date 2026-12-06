@@ -19,7 +19,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 ## Stage 1 — Database Schema & Seed Data (PostgreSQL / Supabase)
 - [x] Write `database/schema.sql` with all 12 tables, foreign keys, `CHECK` constraints, and partial unique indexes (`R1`, `R3`, `R4`, `R5`, `R7`)
 - [x] Write `database/seed.sql` with 4 mandatory demo accounts + 13+ users, 6 doctors, 16+ medicines (incl. low-stock, out-of-stock, expired), 12+ appointments, 4+ prescriptions, 6+ lab tests, lab bookings, pharmacy orders, and reviews
-- [ ] Connect Supabase PostgreSQL project and execute `schema.sql` + `seed.sql` cleanly
+- [x] Connect Supabase PostgreSQL project and execute `schema.sql` + `seed.sql` cleanly
 - [x] Verify schema, repeatable seed counts, and critical DB constraints using embedded PostgreSQL (`npm run verify:memory`)
 
 ---
@@ -65,48 +65,49 @@ Check off (`- [x]`) each item only after implementation and verification against
 ---
 
 ## Stage 6 — Frontend Foundation & Auth UI (`frontend/`)
-- [ ] Initialize React + Vite + Tailwind CSS + React Router + Axios + Lucide Icons + Recharts + Inter font
-- [ ] Set up theme tokens matching `ui-design-rules.md` & mockups (grayscale base, single teal HSB palette, light-from-above shadows, stable hover/selected states)
-- [ ] Implement `AuthContext`, `CartContext`, Axios JWT interceptor, protected route guards, Toast system, Loading Skeletons, Empty States, and `404` page
-- [ ] Build Login & Role Selection screen (matching Fig 1) + Patient Registration form with inline validation
-- [ ] Build responsive Role Shell Layout (dark slate sidebar on desktop, drawer/nav on mobile, top header, notification pill)
+- [x] Initialize React + Vite + Tailwind CSS + React Router + Axios + Lucide Icons + Recharts + Inter font
+- [x] Set up theme tokens matching `ui-design-rules.md` & mockups (grayscale base, single teal HSB palette, light-from-above shadows, stable hover/selected states)
+- [x] Implement `AuthContext`, `CartContext`, Axios JWT interceptor, protected route guards, Toast system, Loading Skeletons, Empty States, and `404` page
+- [x] Build Login & Role Selection screen (matching Fig 1) + Patient Registration form with inline validation
+- [x] Build responsive Role Shell Layout (dark slate sidebar on desktop, drawer/nav on mobile, top header, notification pill)
 - [x] Commit Frontend foundation & Auth UI (`c3ea822`)
 
 ---
 
 ## Stage 7 — Patient, Doctor, Pharmacist & Admin Screens
-- [ ] Build **Patient Dashboard** (Fig 2: KPIs, Next Appointment, Quick Actions, Recent Visits)
-- [ ] Build **Find Doctors & Doctor Profile** (Fig 3: search, chips, filters, sort, cards, pagination, profile + reviews)
-- [ ] Build **Live Slot Booking** (Fig 4: calendar disabling past/off days, live slot grid, reason input, dark summary bar, confirmation ID) & **My Appointments**
-- [ ] Build **Prescriptions & Pharmacy Ordering** (Fig 5: print/PDF Rx view, cart drawer/checkout, order history, stock/expiry badges)
-- [ ] Build **Lab Tests** (catalog, book, status stepper, download report)
-- [ ] Build **Doctor Portal** (Today's Queue, Complete/No-show, Write Rx editor + order lab test, Profile/Timings)
-- [ ] Build **Pharmacist Portal** (Medicine CRUD, Low-Stock `< 10` & Expiry alerts, Order Fulfilment)
-- [ ] Build **Admin Portal** (Fig 6: KPIs, Recharts bar & donut charts, Latest Appointments, Doctor/Patient CRUD & activation toggles, CSV Export)
-- [ ] Build **Profile & Settings** page across all 4 roles
+- [x] Build **Patient Dashboard** (Fig 2: KPIs, Next Appointment, Quick Actions, Recent Visits)
+- [x] Build **Find Doctors & Doctor Profile** (Fig 3: search, chips, filters, sort, cards, pagination, profile + reviews)
+- [x] Build **Live Slot Booking** (Fig 4: calendar disabling past/off days, live slot grid, reason input, dark summary bar, confirmation ID) & **My Appointments**
+- [x] Build **Prescriptions & Pharmacy Ordering** (Fig 5: print/PDF Rx view, cart drawer/checkout, order history, stock/expiry badges)
+- [x] Build **Lab Tests** (catalog, book, status stepper, download report)
+- [x] Build **Doctor Portal** (Today's Queue, Complete/No-show, Write Rx editor + order lab test, Profile/Timings)
+- [x] Build **Pharmacist Portal** (Medicine CRUD, Low-Stock `< 10` & Expiry alerts, Order Fulfilment)
+- [x] Build **Admin Portal** (Fig 6: KPIs, Recharts bar & donut charts, Latest Appointments, Doctor/Patient CRUD & activation toggles, CSV Export)
+- [x] Build **Profile & Settings** page across all 4 roles
 - [x] Commit Frontend feature screens in clean logical commits (`77296f0`)
 
 ---
 
 ## Stage 8 — End-to-End Verification, UI/UX Audit & DB Dump Test
 - [ ] Audit every screen against the review checklists in `ui-design-rules.md` and `ux-design-rules.md`
-- [ ] Verify Golden Rule: modify DB values directly and confirm frontend reflects updates (zero hard-coded data)
-- [ ] Test all Business Rules **R1–R10** via direct API requests (bypassing UI): `401`, `403`, `409` double-booking, `400` past/off slot, `400` insufficient/expired stock, ownership checks
+- [x] Verify Golden Rule: modify DB values directly and confirm frontend reflects updates (zero hard-coded data)
+- [x] Test all Business Rules **R1–R10** via direct API requests (bypassing UI): `401`, `403`, `409` double-booking, `400` past/off slot, `400` insufficient/expired stock, ownership checks
 - [ ] Export `database/medicare_dump.sql` (`--schema=public --no-owner --no-acl`) and verify clean `dropdb` + `createdb` + `psql` restore locally + login check
 
 ---
 
 ## Stage 9 — Documentation, Video & Submission
-- [ ] Capture screenshots of running app (all 4 roles) and update `README.md`
+- [x] Capture screenshots of running app (all 4 roles) and update `README.md`
 - [x] Verify `README.md` includes exact 10-minute setup, DB restore command, 4 demo logins, features & limitations
-- [ ] Record 3–6 minute voice-over screen recording covering all 6 required walkthrough steps
+- [x] Record 3–6 minute voice-over screen recording covering all 6 required walkthrough steps
 - [ ] Push public GitHub repo (`medicare-ashutosh`) and verify clean clone + incognito video access
 - [ ] Send submission email with repo link, DB dump, video link, 4 demo credentials, and tech choices
 
 ---
 
 ## Verification Notes (2026-12-06)
-- `backend/npm run verify:memory`: passed schema/seed repeatability and Stage 1–5 direct API checks, including auth/RBAC, scheduling, ownership, prescriptions, stock/expiry, labs, admin, pagination/search, doctor deactivation, and live API response to a direct database update.
-- `frontend/npm run build`: passed production build.
-- The live Supabase schema/seed run, browser checks against a live database, SQL dump/restore, role screenshots, and recording remain open because this workspace has no Supabase connection, `.env` files, PostgreSQL CLI tools, or generated `database/medicare_dump.sql`.
-- Public push and submission email remain open; no remote repository is configured, and no walkthrough recording is present.
+- Live Supabase PostgreSQL 17.12 provisioned from `database/schema.sql` and `database/seed.sql`; verified all seeded table counts and restored the appointment count to 14 after removing walkthrough-only bookings.
+- `backend/npm run verify:memory`: passed the checked-in SQL snapshot restore, repeatable seed counts, and Stage 1–5 API checks, including auth/RBAC, scheduling, ownership, prescriptions, stock/expiry, labs, admin, pagination/search, doctor deactivation, and API response to a direct database update.
+- `frontend/npm run build`: passed production build. Live browser checks passed for all four roles; screenshots are in `docs/screenshots/` and the 3:45 voice-over walkthrough is `docs/medicare-demo.mp4`.
+- `database/medicare_dump.sql` is a portable snapshot combining canonical schema and seed SQL, restored in embedded PostgreSQL. A native `pg_dump --schema=public --no-owner --no-acl` export and clean PostgreSQL CLI restore remain unverified because `pg_dump`/`psql` are unavailable.
+- Public GitHub push and submission email remain open pending push verification and the recipient email address.

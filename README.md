@@ -45,7 +45,7 @@ medicare-ashutosh/
 |-- database/
 |   |-- schema.sql             # DDL (tables, constraints, indexes)
 |   |-- seed.sql               # Seed data
-|   `-- medicare_dump.sql      # Full pg_dump (schema + data)
+|   `-- medicare_dump.sql      # Portable schema + seed SQL snapshot
 `-- docs/                      # ER diagram & Postman collection
 ```
 
@@ -58,12 +58,12 @@ medicare-ashutosh/
 - PostgreSQL `15+` (`psql` / `pg_dump`) or a Supabase PostgreSQL project
 
 ### 2. Database Setup / Restore
-**Option A — Restore from the submission dump (once generated):**
+**Option A — Restore the checked-in SQL snapshot:**
 ```bash
 createdb -U postgres medicare
 psql -U postgres -d medicare -f database/medicare_dump.sql
 ```
-`database/medicare_dump.sql` is generated from the configured Supabase project during submission and is not present in this checkout yet. For a fresh local or Supabase database, use Option B.
+The checked-in snapshot combines the canonical schema and repeatable seed SQL. It was restored and validated with embedded PostgreSQL; a native `pg_dump` export and clean `psql` restore still require PostgreSQL CLI tools.
 
 **Option B — Fresh setup on Supabase (or empty PostgreSQL DB):**
 ```bash
@@ -110,7 +110,7 @@ npm install
 npm run verify:memory
 ```
 
-For the full app, use a real PostgreSQL 15+ database or Supabase and follow the database setup above. `database/medicare_dump.sql` is generated from the configured public database during the submission stage; it is not checked in until a database has been provisioned and exported.
+For the full app, use a real PostgreSQL 15+ database or Supabase and follow the database setup above. The live Supabase instance was provisioned with `database/schema.sql` and `database/seed.sql`; the checked-in snapshot is built from those canonical files.
 
 Additional implementation notes: [ER diagram](docs/er-diagram.md), [Postman collection](docs/postman_collection.json), [design rules](ui-design-rules.md), and [UX rules](ux-design-rules.md). A timed walkthrough outline is in [docs/demo-walkthrough.md](docs/demo-walkthrough.md).
 
@@ -118,9 +118,12 @@ Additional implementation notes: [ER diagram](docs/er-diagram.md), [Postman coll
 
 ## Screenshots & Demo Video
 
-- **Demo Video (3–6 min):** To be recorded against a configured database; use the [walkthrough outline](docs/demo-walkthrough.md).
+- **Demo Video (3–6 min):** [Watch the MediCare walkthrough](docs/medicare-demo.mp4) or review the [walkthrough outline](docs/demo-walkthrough.md).
 - **Sign-in screen:** [View screenshot](docs/screenshots/medicare-login.png).
-- **Role screenshots:** Capture patient, doctor, pharmacist, and admin dashboards after connecting a live database.
+- **Patient dashboard:** [View screenshot](docs/screenshots/medicare-patient.png).
+- **Doctor queue:** [View screenshot](docs/screenshots/medicare-doctor.png).
+- **Pharmacist portal:** [View screenshot](docs/screenshots/medicare-pharmacist.png).
+- **Admin dashboard:** [View screenshot](docs/screenshots/medicare-admin.png).
 
 ## Known Limitations
 - Payments, SMS/email reminders, and video consultations are not integrated.

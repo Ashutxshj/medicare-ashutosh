@@ -1,4 +1,8 @@
-const { Pool } = require('pg');
+const { Pool, types } = require('pg');
+
+// PostgreSQL DATE values are calendar dates, not timestamps. Preserve their
+// YYYY-MM-DD representation so JSON clients do not apply timezone conversion.
+types.setTypeParser(1082, (value) => value);
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,

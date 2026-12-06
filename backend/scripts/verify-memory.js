@@ -4,8 +4,26 @@ const path = require('node:path');
 const { PGlite } = require('@electric-sql/pglite');
 
 async function main() {
-  const database = new PGlite();
   const databaseDir = path.resolve(__dirname, '../../database');
+  const restore = new PGlite();
+  await restore.exec(fs.readFileSync(path.join(databaseDir, 'medicare_dump.sql'), 'utf8'));
+  const restoredCounts = await restore.query(`SELECT
+    (SELECT COUNT(*) FROM users)::int AS users,
+    (SELECT COUNT(*) FROM doctors)::int AS doctors,
+    (SELECT COUNT(*) FROM patients)::int AS patients,
+    (SELECT COUNT(*) FROM medicines)::int AS medicines,
+    (SELECT COUNT(*) FROM appointments)::int AS appointments,
+    (SELECT COUNT(*) FROM prescriptions)::int AS prescriptions,
+    (SELECT COUNT(*) FROM lab_tests)::int AS lab_tests,
+    (SELECT COUNT(*) FROM lab_bookings)::int AS lab_bookings,
+    (SELECT COUNT(*) FROM reviews)::int AS reviews`);
+  assert.deepEqual(restoredCounts.rows[0], {
+    users: 13, doctors: 6, patients: 5, medicines: 16, appointments: 14,
+    prescriptions: 4, lab_tests: 6, lab_bookings: 4, reviews: 12,
+  }, 'public SQL snapshot restores with all seeded entities');
+  await restore.close();
+
+  const database = new PGlite();
   await database.exec(fs.readFileSync(path.join(databaseDir, 'schema.sql'), 'utf8'));
   await database.exec(fs.readFileSync(path.join(databaseDir, 'seed.sql'), 'utf8'));
   await database.exec(fs.readFileSync(path.join(databaseDir, 'seed.sql'), 'utf8'));
@@ -329,7 +347,7 @@ async function main() {
     assert.ok(!deactivatedSearch.data.data.some((doctor) => doctor.id === 1), 'deactivated doctors are excluded from search');
     await request('/admin/doctors/1/availability', { method: 'PATCH', token: adminToken, body: { is_available: true } });
 
-    console.log('Stage 1/2/3/4/5 integration checks passed. Repeatable seed counts:', seedCounts.rows[0]);
+    console.log('Public SQL snapshot restore and Stage 1/2/3/4/5 integration checks passed. Repeatable seed counts:', seedCounts.rows[0]);
   } finally {
     await new Promise((resolve) => server.close(resolve));
     await database.close();
