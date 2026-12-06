@@ -30,7 +30,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [x] Implement `/api/auth/register` (Patient only, bcrypt hash, email uniqueness `409`, phone validation `400` — R7)
 - [x] Implement `/api/auth/login` (returns JWT `{ id, email, role }` + user profile) and `/api/auth/me`
 - [x] Implement `/api/profile` (`PUT /` role-specific updates + `PUT /password`)
-- [ ] Commit Stage 1 & 2 progress cleanly to Git
+- [x] Commit Stage 1 & 2 progress cleanly to Git (`409cdd0`, `1acb61c`)
 
 ---
 
@@ -40,7 +40,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [x] Implement `POST /api/appointments` inside DB transaction enforcing R1 (`409`), R2 (`400`), R3 (`409`), R9 (`404`/`400`)
 - [x] Implement `GET /api/appointments/my`, `PATCH /api/appointments/:id/cancel`, `PATCH /api/appointments/:id/reschedule` (blocking `COMPLETED` — R3, scoping by JWT — R6)
 - [x] Implement Doctor endpoints: `GET /api/appointments/doctor/queue`, `PATCH /api/appointments/:id/status` (`COMPLETED` / `NO_SHOW`)
-- [ ] Commit Doctor & Appointment APIs
+- [x] Commit Doctor & Appointment APIs (`df02088`)
 
 ---
 
@@ -50,7 +50,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [x] Implement `POST /api/pharmacy/orders` inside transaction with `FOR UPDATE` stock lock, R4 (`stock >= qty`), R8 (`expiry_date >= today`), and `is_active` check
 - [x] Implement `GET /api/pharmacy/orders` (scoped by role) and `PATCH /api/pharmacy/orders/:id/status` (`PENDING -> DELIVERED` / `CANCELLED` stock restore)
 - [x] Implement Lab Tests APIs (`GET /api/labs/tests`, `POST /api/labs/bookings`, `GET /api/labs/bookings`, `PATCH /api/labs/bookings/:id/status`, report download endpoint)
-- [ ] Commit Prescription, Pharmacy & Lab APIs
+- [x] Commit Prescription, Pharmacy & Lab APIs (`056c112`)
 
 ---
 
@@ -60,7 +60,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [x] Implement Admin CRUD & toggles for doctors (`/api/admin/doctors`), patients (`/api/admin/patients`), all appointments/prescriptions/orders, and CSV export
 - [x] Implement `POST /api/doctors/:id/reviews` (only completed visits)
 - [x] Add Postman collection (`docs/postman_collection.json`) and ER diagram (`docs/er-diagram.md`)
-- [ ] Commit Backend & Docs
+- [x] Commit Backend & Docs (`ede0f8d`, `a88afa4`)
 
 ---
 
@@ -70,7 +70,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [ ] Implement `AuthContext`, `CartContext`, Axios JWT interceptor, protected route guards, Toast system, Loading Skeletons, Empty States, and `404` page
 - [ ] Build Login & Role Selection screen (matching Fig 1) + Patient Registration form with inline validation
 - [ ] Build responsive Role Shell Layout (dark slate sidebar on desktop, drawer/nav on mobile, top header, notification pill)
-- [ ] Commit Frontend foundation & Auth UI
+- [x] Commit Frontend foundation & Auth UI (`c3ea822`)
 
 ---
 
@@ -84,7 +84,7 @@ Check off (`- [x]`) each item only after implementation and verification against
 - [ ] Build **Pharmacist Portal** (Medicine CRUD, Low-Stock `< 10` & Expiry alerts, Order Fulfilment)
 - [ ] Build **Admin Portal** (Fig 6: KPIs, Recharts bar & donut charts, Latest Appointments, Doctor/Patient CRUD & activation toggles, CSV Export)
 - [ ] Build **Profile & Settings** page across all 4 roles
-- [ ] Commit Frontend feature screens in clean logical commits
+- [x] Commit Frontend feature screens in clean logical commits (`77296f0`)
 
 ---
 
@@ -98,7 +98,15 @@ Check off (`- [x]`) each item only after implementation and verification against
 
 ## Stage 9 — Documentation, Video & Submission
 - [ ] Capture screenshots of running app (all 4 roles) and update `README.md`
-- [ ] Verify `README.md` includes exact 10-minute setup, DB restore command, 4 demo logins, features & limitations
+- [x] Verify `README.md` includes exact 10-minute setup, DB restore command, 4 demo logins, features & limitations
 - [ ] Record 3–6 minute voice-over screen recording covering all 6 required walkthrough steps
 - [ ] Push public GitHub repo (`medicare-ashutosh`) and verify clean clone + incognito video access
 - [ ] Send submission email with repo link, DB dump, video link, 4 demo credentials, and tech choices
+
+---
+
+## Verification Notes (2026-12-06)
+- `backend/npm run verify:memory`: passed schema/seed repeatability and Stage 1–5 direct API checks, including auth/RBAC, scheduling, ownership, prescriptions, stock/expiry, labs, admin, pagination/search, doctor deactivation, and live API response to a direct database update.
+- `frontend/npm run build`: passed production build.
+- The live Supabase schema/seed run, browser checks against a live database, SQL dump/restore, role screenshots, and recording remain open because this workspace has no Supabase connection, `.env` files, PostgreSQL CLI tools, or generated `database/medicare_dump.sql`.
+- Public push and submission email remain open; no remote repository is configured, and no walkthrough recording is present.

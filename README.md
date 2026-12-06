@@ -58,11 +58,12 @@ medicare-ashutosh/
 - PostgreSQL `15+` (`psql` / `pg_dump`) or a Supabase PostgreSQL project
 
 ### 2. Database Setup / Restore
-**Option A — Restore from mandatory dump file (Recommended for quick local setup):**
+**Option A — Restore from the submission dump (once generated):**
 ```bash
 createdb -U postgres medicare
 psql -U postgres -d medicare -f database/medicare_dump.sql
 ```
+`database/medicare_dump.sql` is generated from the configured Supabase project during submission and is not present in this checkout yet. For a fresh local or Supabase database, use Option B.
 
 **Option B — Fresh setup on Supabase (or empty PostgreSQL DB):**
 ```bash
