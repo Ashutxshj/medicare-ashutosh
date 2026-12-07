@@ -44,6 +44,15 @@ Do these only when the live database is intended for testing. The rows remain in
 3. **Lab tracking:** as Priya, open **Lab tests**, book one test, and confirm it appears with status `BOOKED`. As Admin, open **Lab bookings** and advance that test once to `SAMPLE_COLLECTED`, then again to `REPORT_READY`. **Expected:** the progress state updates at each step and the patient can download the printable report summary. This is a demo summary, not a clinical lab result.
 4. **Prescription:** use an appointment visible in Dr. Rao’s queue in a disposable/demo database. Open **Write Rx**, add a medicine and fictional dose/frequency/duration, and save. **Expected:** the prescription is saved against that visit and appears in the patient’s **Prescriptions** page. This write is permanent; avoid doing it on shared data unless you intend to keep it.
 
+### Edge-case verification for the video
+
+Use Postman for these two checks because the UI prevents selecting an already-booked slot and disables ordering unavailable stock. This makes the API's rejection visible. Set `apiUrl` to `https://medicare-ashutosh.onrender.com/api`; send the **Login** request from `docs/postman_collection.json` as Priya first so its test script saves the patient token. Keep the Authorization header/token hidden while recording.
+
+1. **Double booking:** GET `/doctors` and choose an available doctor's `id`. GET `/doctors/{id}/slots?date={future-weekday}` for a weekday at least one day ahead, then choose one returned slot. Send authenticated `POST /appointments` with that `doctor_id`, date, slot, and a fictional reason. **Expected first response:** HTTP `201` and an appointment object. Send the *identical request body again*. **Expected second response:** HTTP `409` with `"message":"Slot already booked"`. To clean up the test, send authenticated `PATCH /appointments/{created-id}/cancel`; expect HTTP `200` and status `CANCELLED`. Do not use a date or slot that is not returned by the live slots endpoint.
+2. **Out of stock:** while still using Priya's token, GET `/pharmacy/medicines?q=Azithromycin`. Confirm a returned medicine has `stock: 0`, and copy its actual `id`. Send authenticated `POST /pharmacy/orders` with body `{"items":[{"medicine_id":<zero-stock-id>,"qty":1}]}`. **Expected:** HTTP `400` and a message that only `0` units are available. The transaction rolls back, so no order is created and stock remains zero.
+
+If the live catalog no longer contains an item with zero stock, show this edge case against a disposable seeded database instead of changing live inventory just for the video.
+
 ## Troubleshooting quick checks
 
 - **Vercel shows 404 at `/login`:** confirm `frontend/vercel.json` is included in the deployment and redeploy the latest `master` commit.
@@ -53,13 +62,13 @@ Do these only when the live database is intended for testing. The rows remain in
 
 ## Video recording setup
 
-- Aim for **3½–4 minutes**. Record at 1080p if available; use a desktop viewport that shows the sidebar and page content.
+- Aim for **about 4 minutes**. Record at 1080p if available; use a desktop viewport that shows the sidebar and page content.
 - Start at the login page and sign in/out between roles. Do a quick login rehearsal before recording so the Render cold start does not interrupt narration.
 - Keep the narration below as the voice-over script. The bracketed text is an action cue, not spoken narration.
 - Use read-only views for the recording unless you are using a disposable demo database. Avoid submitting forms or changing seeded appointment/order statuses just for a take.
 - If you want to demonstrate a mutation, use the optional write-flow verification above and expect the change to remain in the live database.
 
-## Full video script (~3:45)
+## Full video script (~4:05)
 
 ### 0:00–0:20 — Opening
 
@@ -91,7 +100,13 @@ Do these only when the live database is intended for testing. The rows remain in
 
 **Say:** “The administrator has a live overview of care activity, appointments, departments, and stock alerts. The management pages provide role-appropriate tools for doctor and patient records, appointments, prescriptions, pharmacy, and lab bookings. The CSV export provides a portable appointment report. These screens use the same API and database as the other roles.”
 
-### 3:10–3:45 — Security and close
+### 3:10–3:35 — Edge cases
+
+**On screen:** In Postman, show the identical appointment request returning `201` and then `409`. Show the cleanup cancellation response. Then show the order request for the zero-stock medicine returning `400`. Keep bearer tokens out of view.
+
+**Say:** “I’m also checking two important failure paths at the API. The first booking succeeds, but sending the same doctor, date, and slot again is rejected with a conflict response. An order for a medicine with zero stock is rejected as well. The failed order does not reduce stock or create an order.”
+
+### 3:35–4:05 — Security and close
 
 **On screen:** Sign out and show the login screen again. Optionally show the backend health link in a separate tab, without exposing environment settings or tokens.
 
