@@ -29,6 +29,14 @@ All 4 roles are pre-seeded in `database/seed.sql`:
 
 > **Note:** Self-registration via `/register` creates **Patient** accounts only. Doctor, Pharmacist, and Admin accounts are provisioned by the Admin or via database seed. Additional seeded doctors (`dr.khan@medicare.in`, `dr.iyer@medicare.in`, `dr.nair@medicare.in`, `dr.shah@medicare.in`, `dr.das@medicare.in`) and patients are also included in `database/seed.sql`.
 
+## Live Deployment
+
+- **Frontend:** [Open MediCare](https://medicare-ashutosh.vercel.app/login)
+- **Backend API base URL:** `https://medicare-ashutosh.onrender.com/api`
+- **Backend health check:** [Check API status](https://medicare-ashutosh.onrender.com/api/health) — a healthy response is `{"status":"ok"}`.
+
+Use the [live verification runbook and video script](docs/demo-walkthrough.md) to check the deployment, walk through each role, and record the demo. The demo accounts above are shared seeded accounts; changes made while testing (bookings, orders, prescriptions, inventory, or status updates) are saved in the live database.
+
 ---
 
 ## Folder Structure
