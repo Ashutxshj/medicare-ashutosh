@@ -1,4 +1,4 @@
-# MediCare — Smart Hospital & Pharmacy Management System
+# MediCare - Smart Hospital & Pharmacy Management System
 
 A full-stack, role-based Hospital & Pharmacy Management web application built with **React.js (Vite)**, **Node.js (Express)**, and **PostgreSQL (Supabase)**.
 
@@ -27,15 +27,11 @@ All 4 roles are pre-seeded in `database/seed.sql`:
 | **Patient** | `priya@medicare.in` | `patient123` | Search doctors, book live slots, view/print Rx, order medicines, book/track lab tests |
 | **Pharmacist** | `pharma@medicare.in` | `pharma123` | Medicine master CRUD, low-stock (`< 10`) & expiry alerts, fulfil patient orders |
 
-> **Note:** Self-registration via `/register` creates **Patient** accounts only. Doctor, Pharmacist, and Admin accounts are provisioned by the Admin or via database seed. Additional seeded doctors (`dr.khan@medicare.in`, `dr.iyer@medicare.in`, `dr.nair@medicare.in`, `dr.shah@medicare.in`, `dr.das@medicare.in`) and patients are also included in `database/seed.sql`.
-
 ## Live Deployment
 
 - **Frontend:** [Open MediCare](https://medicare-ashutosh.vercel.app/login)
 - **Backend API base URL:** `https://medicare-ashutosh.onrender.com/api`
 - **Backend health check:** [Check API status](https://medicare-ashutosh.onrender.com/api/health) — a healthy response is `{"status":"ok"}`.
-
-Use the [live verification runbook and video script](docs/demo-walkthrough.md) to check the deployment, walk through each role, and record the demo. The demo accounts above are shared seeded accounts; changes made while testing (bookings, orders, prescriptions, inventory, or status updates) are saved in the live database.
 
 ---
 
@@ -59,7 +55,7 @@ medicare-ashutosh/
 
 ---
 
-## 10-Minute Setup Steps
+## Setup Steps
 
 ### 1. Prerequisites
 - Node.js `v18+` and `npm`
@@ -117,22 +113,3 @@ cd backend
 npm install
 npm run verify:memory
 ```
-
-For the full app, use a real PostgreSQL 15+ database or Supabase and follow the database setup above. The live Supabase instance was provisioned with `database/schema.sql` and `database/seed.sql`; the checked-in snapshot is built from those canonical files.
-
-Additional implementation notes: [ER diagram](docs/er-diagram.md), [Postman collection](docs/postman_collection.json), [design rules](ui-design-rules.md), and [UX rules](ux-design-rules.md). A timed walkthrough outline is in [docs/demo-walkthrough.md](docs/demo-walkthrough.md).
-
----
-
-## Screenshots & Demo Video
-
-- **Demo Video (3–6 min):** [Watch the MediCare walkthrough](docs/medicare-demo.mp4) or review the [walkthrough outline](docs/demo-walkthrough.md).
-- **Sign-in screen:** [View screenshot](docs/screenshots/medicare-login.png).
-- **Patient dashboard:** [View screenshot](docs/screenshots/medicare-patient.png).
-- **Doctor queue:** [View screenshot](docs/screenshots/medicare-doctor.png).
-- **Pharmacist portal:** [View screenshot](docs/screenshots/medicare-pharmacist.png).
-- **Admin dashboard:** [View screenshot](docs/screenshots/medicare-admin.png).
-
-## Known Limitations
-- Payments, SMS/email reminders, and video consultations are not integrated.
-- The lab report download is a printable booking summary, not a clinical result document. Upload or connect real result files before clinical use.
